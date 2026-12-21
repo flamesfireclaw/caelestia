@@ -14,13 +14,9 @@ post_update = ["caelestia shell restart -d"]
 [[groups]]
 name = "aur_helper"
 label = "AUR helper"
-default = ["paru"]
+default = ["yay "]
 min = 1
 max = 1
-
-[[groups.members]]
-name = "paru"
-packages = ["paru"]
 
 [[groups.members]]
 name = "yay"
@@ -65,7 +61,7 @@ default = ["fish"]
 
 [[groups.members]]
 name = "fish"
-packages = ["fish", "eza", "zoxide", "direnv"]
+packages = ["fish", "direnv"]
 exec = ["fish"]
 hooks.post_enable = [
     "mkdir -p ${XDG_CONFIG_HOME:-$HOME/.config}/caelestia",
@@ -81,15 +77,15 @@ dest = "$XDG_CONFIG_HOME/fish"
 name = "terminal"
 label = "Terminal"
 app = "terminal"
-default = ["foot"]
+default = ["kitty"]
 
 [[groups.members]]
-name = "foot"
-packages = ["foot", "fish", "ttf-jetbrains-mono-nerd"]
+name = "kitty"
+packages = ["kitty", "fish", "ttf-jetbrains-mono-nerd"]
 exec = ["foot"]
 [[groups.members.entries]]
-src = "foot"
-dest = "$XDG_CONFIG_HOME/foot"
+src = "kitty"
+dest = "$XDG_CONFIG_HOME/kitty"
 
 # --- Theming ---
 
@@ -158,11 +154,8 @@ dest = "$XDG_CONFIG_HOME/micro"
 
 [[groups.members]]
 name = "vscodium"
-packages = ["vscodium-bin", "vscodium-bin-marketplace"]
+packages = ["vscodium-bin"]
 exec = ["codium"]
-hooks.post_enable = [
-    "codium --install-extension $CAELESTIA_DOTS/vscode/caelestia-vscode-integration/caelestia-vscode-integration-*.vsix",
-]
 [[groups.members.entries]]
 src = "vscode/settings.json"
 dest = "$XDG_CONFIG_HOME/VSCodium/User/settings.json"
@@ -172,31 +165,6 @@ dest = "$XDG_CONFIG_HOME/VSCodium/User/keybindings.json"
 [[groups.members.entries]]
 src = "vscode/flags.conf"
 dest = "$XDG_CONFIG_HOME/codium-flags.conf"
-
-[[groups.members]]
-name = "vscode"
-packages = ["code"]
-exec = ["code"]
-hooks.post_enable = [
-    "code --install-extension $CAELESTIA_DOTS/vscode/caelestia-vscode-integration/caelestia-vscode-integration-*.vsix",
-]
-[[groups.members.entries]]
-src = "vscode/settings.json"
-dest = "$XDG_CONFIG_HOME/Code/User/settings.json"
-[[groups.members.entries]]
-src = "vscode/keybindings.json"
-dest = "$XDG_CONFIG_HOME/Code/User/keybindings.json"
-[[groups.members.entries]]
-src = "vscode/flags.conf"
-dest = "$XDG_CONFIG_HOME/code-flags.conf"
-
-[[groups.members]]
-name = "zed"
-packages = ["zed"]
-exec = ["zeditor"]
-[[groups.members.entries]]
-src = "zed"
-dest = "$XDG_CONFIG_HOME/zed"
 
 [[groups.members]]
 name = "nvim"
@@ -215,41 +183,24 @@ dest = "$XDG_CONFIG_HOME/nvim/lua/plugins/caelestia.lua"
 name = "browser"
 label = "Browser"
 app = "browser"
-default = ["firefox"]
+default = ["helium"]
 
 [[groups.members]]
-name = "firefox"
-packages = ["firefox", "local:packages/caelestia-firefox-theme"]
-exec = ["firefox"]
-hooks.post_packages = ["bash $CAELESTIA_DOTS/firefox/init_firefox.sh"]
-[[groups.members.entries]]
-src = "firefox/userChrome.css"
-dest = "$HOME/.mozilla/firefox/*.default*/chrome/userChrome.css"
-[[groups.members.entries]]
-src = "firefox/user.js"
-dest = "$HOME/.mozilla/firefox/*.default*/user.js"
-
-# Zen theming doesn't currently work
-[[groups.members]]
-name = "zen"
-packages = ["zen-browser-bin"]
-exec = ["zen-browser"]
-
+name = "helium"
+packages = ["helium-browser-bin"]
+exec = ["helium-browser-bin"]
 # --- File manager ---
 
 [[groups]]
 name = "files"
 label = "File manager"
 app = "fileExplorer"
-default = ["thunar"]
+default = ["dolphin"]
 
 [[groups.members]]
-name = "thunar"
-packages = ["thunar"]
-exec = ["thunar"]
-[[groups.members.entries]]
-src = "thunar"
-dest = "$XDG_CONFIG_HOME/Thunar"
+name = "dolphin"
+packages = ["dolphin"]
+exec = ["dolphin"]
 
 # --- Chat ---
 
@@ -257,10 +208,6 @@ dest = "$XDG_CONFIG_HOME/Thunar"
 name = "chat"
 label = "Chat"
 default = []
-
-[[groups.members]]
-name = "equibop"
-packages = ["equibop-bin", "dart-sass"]
 
 # --- System ---
 
@@ -271,7 +218,7 @@ default = ["auth", "network", "bluetooth", "pipewire", "clipboard", "tools"]
 
 [[groups.members]]
 name = "auth"
-packages = ["gnome-keyring", "polkit-gnome"]
+packages = ["hyprpolkitagent"]
 
 [[groups.members]]
 name = "network"
@@ -290,7 +237,7 @@ packages = [
     "pipewire-alsa",
     "pipewire-jack",
     "wireplumber",
-    "pwvucontrol",
+    "cable",
 ]
 
 [[groups.members]]
@@ -310,6 +257,8 @@ packages = [
     "ydotool",
     "hyprpicker",
     "xdg-user-dirs",
+    "gdu",
+    "qalculate-qt",
 ]
 hooks.post_enable = ["xdg-user-dirs-update"]
 
@@ -327,17 +276,3 @@ name = "apps"
 label = "Apps"
 default = []
 
-[[groups.members]]
-name = "spotify"
-packages = ["spotify", "spicetify-cli", "spicetify-marketplace-bin"]
-hooks.post_enable = [
-    "spicetify config current_theme caelestia color_scheme caelestia custom_apps marketplace",
-    "spicetify apply",
-]
-[[groups.members.entries]]
-src = "spicetify"
-dest = "$XDG_CONFIG_HOME/spicetify"
-
-[[groups.members]]
-name = "todoist"
-packages = ["todoist-appimage"]

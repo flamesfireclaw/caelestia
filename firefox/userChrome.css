@@ -1,9 +1,0 @@
-/* Remove window controls */
-.titlebar-buttonbox-container {
-	display: none !important;
-}
-
-/* Center url bar text when not focused */
-#urlbar:not([focused]) .urlbar-input {
-	text-align: center !important;
-}

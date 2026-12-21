@@ -13,7 +13,7 @@ return {
     audioSettings              = "caelestia app audioSettings",
 
     -- Touchpad
-    touchpadDisableTyping      = true,
+    touchpadDisableTyping      = false,
     touchpadScrollFactor       = 0.3,
     gestureFingers             = 3,
     workspaceSwipeFingers      = 4,
@@ -121,7 +121,7 @@ return {
 
     -- Utilities
     kbScreenshot               = "Print",
-    kbScreenshotRegion         = "SUPER + SHIFT + S",
+    kbScreenshotRegion         = "SUPER + Print",
     kbRecord                   = "CTRL + ALT + R",
     kbRecordSound              = "SUPER + ALT + R",
     kbRecordRegion             = "SUPER + SHIFT + ALT + R",

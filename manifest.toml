@@ -82,10 +82,13 @@ default = ["kitty"]
 [[groups.members]]
 name = "kitty"
 packages = ["kitty", "fish", "ttf-jetbrains-mono-nerd"]
-exec = ["foot"]
+exec = ["kitty"]
 [[groups.members.entries]]
 src = "kitty"
 dest = "$XDG_CONFIG_HOME/kitty"
+[[components.entries]]
+src = "hyprland-xdg-terminals.list"
+dest = "$XDG_CONFIG_HOME/hyprland-xdg-terminals.list"
 
 # --- Theming ---
 

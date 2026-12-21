@@ -6,11 +6,11 @@ return {
     ------------------
 
     -- Apps
-    terminal                   = "foot",
-    browser                    = "firefox",
+    terminal                   = "kitty",
+    browser                    = "helium",
     editor                     = "codium",
-    fileExplorer               = "thunar",
-    audioSettings              = "pwvucontrol",
+    fileExplorer               = "dolphin",
+    audioSettings              = "cable",
 
     -- Touchpad
     touchpadDisableTyping      = true,

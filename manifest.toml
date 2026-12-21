@@ -47,6 +47,9 @@ packages = ["kitty", "fish", "ttf-jetbrains-mono-nerd"]
 [[components.entries]]
 src = "kitty"
 dest = "$XDG_CONFIG_HOME/kitty"
+[[components.entries]]
+src = "hyprland-xdg-terminals.list"
+dest = "$XDG_CONFIG_HOME/hyprland-xdg-terminals.list"
 
 [[components]]
 name = "fastfetch"
@@ -160,7 +163,7 @@ post_install = ["xdg-user-dirs-update"]
 
 [[components]]
 name = "vscodium"
-packages = ["vscodium-bin", "vscodium-bin-marketplace"]
+packages = ["vscodium-bin"]
 post_install = [
     "codium --install-extension $CAELESTIA_DOTS/vscode/caelestia-vscode-integration/caelestia-vscode-integration-*.vsix",
 ]

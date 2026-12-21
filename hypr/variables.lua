@@ -7,13 +7,14 @@ return {
 
     -- Apps
     terminal                   = "kitty",
-    browser                    = "helium",
+    browser                    = "helium-browser",
     editor                     = "codium",
     fileExplorer               = "dolphin",
     audioSettings              = "cable",
+    musicPlayer                = "metrolist",
 
     -- Touchpad
-    touchpadDisableTyping      = true,
+    touchpadDisableTyping      = false,
     touchpadScrollFactor       = 0.3,
     gestureFingers             = 3,
     workspaceSwipeFingers      = 4,
@@ -121,8 +122,8 @@ return {
 
     -- Utilities
     kbScreenshot               = "Print",
-    kbScreenshotFreeze         = "SUPER + SHIFT + S",
-    kbScreenshotRegion         = "SUPER + SHIFT + ALT + S",
+    kbScreenshotFreeze         = "SUPER + Print",
+    kbScreenshotRegion         = "SUPER + SHIFT + Print",
     kbRecord                   = "CTRL + ALT + R",
     kbRecordSound              = "SUPER + ALT + R",
     kbRecordRegion             = "SUPER + SHIFT + ALT + R",

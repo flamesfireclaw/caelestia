@@ -23,3 +23,9 @@ hl.config({
         hotspot_padding = 1,
     },
 })
+
+hl.device({
+    name = vars.tabletName,
+    output = vars.tabletMonitor,
+    transform = 2,
+})

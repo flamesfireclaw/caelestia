@@ -1,6 +1,5 @@
 {
   "editor.renderWhitespace": "trailing",
-  "editor.multiCursorModifier": "ctrlCmd",
   "editor.cursorSmoothCaretAnimation": "on",
   "editor.fontLigatures": true,
   "prettier.tabWidth": 4,
@@ -10,7 +9,6 @@
   "editor.formatOnSave": true,
   "prettier.printWidth": 120,
   "prettier.arrowParens": "avoid",
-  "workbench.colorTheme": "Caelestia",
   "diffEditor.hideUnchangedRegions.enabled": true,
   "workbench.list.smoothScrolling": true,
   "editor.smoothScrolling": true,
@@ -52,5 +50,19 @@
   "git.confirmSync": false,
   "git.blame.statusBarItem.enabled": false,
   "git.allowForcePush": true,
-  "git.mergeEditor": false
+  "git.mergeEditor": false,
+  "platformio-ide.intelliSenseEngine": "clangd",
+  "workbench.editorAssociations": {
+    "{git,gitlens,chat-editing-snapshot-text-model,copilot,git-graph,git-graph-3}:/**/*.qrc": "default",
+    "*.qrc": "qt-core.qrcEditor"
+  },
+  "qt-core.additionalQtPaths": [
+    {
+      "name": "Qt-5.15.19-linux-g++-x86_64_from_PATH",
+      "path": "/usr/bin/qmake"
+    }
+  ],
+  "redhat.telemetry.enabled": false,
+  "workbench.colorTheme": "Dark Modern",
+  "editor.formatOnPaste": true
 }

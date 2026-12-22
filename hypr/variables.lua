@@ -20,6 +20,10 @@ return {
     workspaceSwipeFingers      = 4,
     gestureFingersMore         = 4,
 
+    --Tablet
+    tabletName                 = "weida-hi-tech-cooltouch®-system-stylus",
+    tabletMonitor              = "desc:Decros",
+
     -- Blur
     blurEnabled                = true,
     blurSpecialWs              = false,

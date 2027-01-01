@@ -21,6 +21,7 @@ return {
 
     --Tablet
     tabletName                 = "weida-hi-tech-cooltouch®-system-stylus",
+    touchName                 = "weida-hi-tech-cooltouch®-system",
     tabletMonitor              = "desc:Decros",
 
     -- Blur

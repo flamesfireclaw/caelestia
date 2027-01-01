@@ -29,3 +29,9 @@ hl.device({
     output = vars.tabletMonitor,
     transform = 2,
 })
+
+hl.device({
+    name = vars.touchName,
+    output = vars.tabletMonitor,
+    transform = 2,
+})
